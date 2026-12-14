@@ -1,0 +1,10 @@
+const pad = (n) => String(n).padStart(2, '0');
+const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+export const todayISO = () => toISO(new Date());
+export const addDays = (iso, n) => { const d = parse(iso); d.setDate(d.getDate() + n); return toISO(d); };
+export const nightsBetween = (a, b) => (a && b ? Math.max(0, Math.round((parse(b) - parse(a)) / 86400000)) : 0);
+export const fmtDate = (iso) => (iso ? parse(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+export const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
+export const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+export const isPhone = (v) => /^\+?[\d\s()-]{7,20}$/.test(v.trim());
